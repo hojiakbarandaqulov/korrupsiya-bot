@@ -44,10 +44,10 @@ public class TelegramClient {
         if (delivery.mediaType() != null) {
             boolean photo = "PHOTO".equals(delivery.mediaType());
             call(photo ? "sendPhoto" : "sendVideo", Map.of("chat_id", delivery.chatId(),
-                    photo ? "photo" : "video", delivery.fileId(), "caption", delivery.body(), "protect_content", true));
+                    photo ? "photo" : "video", delivery.fileId(), "caption", delivery.body(), "protect_content", false));
         } else {
             call("sendMessage", Map.of("chat_id", delivery.chatId(), "text", delivery.body(),
-                    "protect_content", true, "link_preview_options", Map.of("is_disabled", true)));
+                    "protect_content", false, "link_preview_options", Map.of("is_disabled", true)));
         }
     }
     private JsonNode call(String method, Map<String, ?> payload) {

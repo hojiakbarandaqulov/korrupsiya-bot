@@ -45,11 +45,11 @@ class TelegramClientTest {
         assertThat(updates.getFirst().message().media().fileId()).isEqualTo("FILE");
         assertThat(json.readTree(request.get()).path("offset").asLong()).isEqualTo(10);
     }
-    @Test void textIsPlainProtectedAndNotInterpretedAsHtml() {
+    @Test void textCanBeCopiedAndForwardedAndIsNotInterpretedAsHtml() {
         client.send(new Delivery(1, 200, "<script>plain text</script>", false, 0, null, null));
         JsonNode body = json.readTree(request.get());
         assertThat(path.get()).endsWith("/sendMessage");
-        assertThat(body.path("protect_content").asBoolean()).isTrue();
+        assertThat(body.path("protect_content").asBoolean()).isFalse();
         assertThat(body.has("parse_mode")).isFalse();
     }
     @Test void ownerCommandsAreScopedToOneChatAndCanBeRemoved() {
@@ -67,8 +67,10 @@ class TelegramClientTest {
         client.send(new Delivery(1, 101, "Murojaat #1", true, 0, "PHOTO", "PHOTO_ID"));
         assertThat(path.get()).endsWith("/sendPhoto");
         assertThat(json.readTree(request.get()).path("photo").asText()).isEqualTo("PHOTO_ID");
+        assertThat(json.readTree(request.get()).path("protect_content").asBoolean()).isFalse();
         client.send(new Delivery(2, 101, "Murojaat #1", true, 0, "VIDEO", "VIDEO_ID"));
         assertThat(path.get()).endsWith("/sendVideo");
+        assertThat(json.readTree(request.get()).path("protect_content").asBoolean()).isFalse();
     }
     @Test void preservesRetryAfterWithoutLeakingTokenOrRemoteText() {
         response.set("{\"ok\":false,\"error_code\":429,\"description\":\"NOT_A_REAL_TOKEN and private data\",\"parameters\":{\"retry_after\":42}}");

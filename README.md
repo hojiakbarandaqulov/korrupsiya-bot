@@ -83,6 +83,8 @@ Albomingizda matn birinchi rasm/video izohida bo'lsin. Rasmlar/videolar bir xil 
 Hujjat ko'rinishidagi fayllar hozir qo'llab-quvvatlanmaydi: Telegramning foto/video yuborishidan foydalaning.
 
 Murojaat bazaga saqlanadi, **barcha amaldagi adminlar** matn va ilovalarni oladi.
+Yangi yuborilgan bot xabarlari va foto/videolarni nusxalash, saqlash va boshqa chatga yuborish mumkin.
+Avval himoyalangan holda yuborilgan xabarlarning cheklovi bu yangilanish bilan o'zgarmaydi.
 Foydalanuvchi `Murojaatingiz qabul qilindi! Tez orada siz bilan aloqaga chiqiladi.` xabarini oladi.
 Bot faqat shaxsiy chatda ishlaydi; guruhga shaxsiy ma'lumot chiqarmaydi.
 Bot Telegram ID'ni saqlaydi; murojaatni amaldagi adminlar ko'radi. Shaxsiy maydonlar talab qilinmaydi.
