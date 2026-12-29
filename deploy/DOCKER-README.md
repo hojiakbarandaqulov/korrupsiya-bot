@@ -93,6 +93,30 @@ docker compose up -d --no-build --force-recreate bot
 docker compose logs -f --tail=50 bot
 ```
 
+### Snap Docker'da Java uchun `operation not permitted`
+
+Java ham ishga tushmayotgan bo'lsa, hostdagi Snap/AppArmor bilan `no-new-privileges`
+mos kelmayotgan bo'lishi mumkin. Avval token va bazasiz tekshiring:
+
+```sh
+snap list docker
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:false --entrypoint java korrupsiya-bot:1.0.0 -version
+```
+
+Java versiyasi chiqsa, faqat shu loyiha uchun moslik sozlamasini `.env` ga yozing:
+
+```sh
+printf '%s\n' 'BOT_NO_NEW_PRIVILEGES=false' >> .env
+docker compose up -d --no-build --force-recreate bot
+docker compose logs --tail=50 bot
+```
+
+Bu bitta qo'shimcha himoya parametrini o'chiradi. Botning alohida foydalanuvchisi,
+capability cheklovlari va faqat o'qiladigan fayl tizimi saqlanadi. Odatiy qiymat `true`.
+Serverdagi AppArmor'ni butunlay o'chirish yoki konteynerga `privileged` berish kerak emas.
+`false` bilan ham Java ochilmasa, bu parametrni o'zgartirish yetarli emas:
+`journalctl -k --since '-5 min' --no-pager` orqali hostdagi rad etish sababini tekshiring.
+
 ## Loyihadan paket tayyorlash (Windows)
 
 ```powershell
