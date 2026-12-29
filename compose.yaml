@@ -2,6 +2,7 @@ name: korrupsiya-bot
 
 services:
   bot:
+    container_name: korrupsiya-bot
     image: korrupsiya-bot:1.0.0
     build: .
     restart: unless-stopped

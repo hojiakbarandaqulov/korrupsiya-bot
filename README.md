@@ -108,6 +108,8 @@ Docker bilan o'rnatish: [deploy/DOCKER-README.md](deploy/DOCKER-README.md).
 `.\Package-Docker.ps1` tayyor JAR bilan `dist/korrupsiya-bot-docker.zip` yaratadi.
 Paket ichida tokenni `server.env` ga yozib, `docker compose up -d --build` buyrug'i bilan yoqing.
 Docker bazani alohida `korrupsiya-bot-data` volume ichida saqlaydi.
+Loyiha papkasida ishlatsangiz, avval `Copy-Item .\deploy\server.env.example .\server.env`
+bilan sozlama nusxasini yarating va tokenni kiriting. JAR uchun avval `.\Build-Bot.ps1` bajariladi.
 
 `dist/` papkasida ishga tushadigan JAR va server ZIP paketi tayyorlanadi.
 Linux xizmat fayli va o'rnatish tartibi: [deploy/SERVER-README.md](deploy/SERVER-README.md).

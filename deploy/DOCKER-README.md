@@ -2,6 +2,7 @@
 
 Serverda Docker Engine va Docker Compose bo'lsin. Bot Linux konteynerida Java 21 bilan ishlaydi.
 ZIP ichidagi JAR tayyor: serverga Maven yoki JDK o'rnatish kerak emas.
+Konteyner nomi: `korrupsiya-bot`. Obraz nomi: `korrupsiya-bot:1.0.0`.
 
 ## Ishga tushirish
 
@@ -57,7 +58,7 @@ Quyidagilar serverdagi bazani nusxalangan mahalliy baza bilan almashtiradi:
 ```sh
 docker compose create bot
 docker compose cp ./korrupsiya.mv.db bot:/app/data/korrupsiya.mv.db
-docker compose run --rm --no-deps --user 0:0 --entrypoint sh bot -c 'chown 10001:10001 /app/data/korrupsiya.mv.db && chmod 600 /app/data/korrupsiya.mv.db'
+docker compose run --rm --no-deps --user 0:0 --cap-add CHOWN --cap-add FOWNER --entrypoint sh bot -c 'chown 10001:10001 /app/data/korrupsiya.mv.db && chmod 600 /app/data/korrupsiya.mv.db'
 docker compose up -d
 ```
 
