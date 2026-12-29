@@ -17,6 +17,12 @@ class FormParserTest {
         assertThat(result.phone()).isEqualTo("+998901234567");
         assertThat(result.region()).isEqualTo("Jizzax sanoat zonasi");
     }
+    @Test void acceptsRegionAndIncidentWithoutPersonalFieldsWhenContactIsOptional() {
+        var result = parser(false).parse("📍 Hudud: Jizzax sanoat zonasi\n📝 Holat: Noqonuniy to'lov talab qilindi.");
+        assertThat(result.region()).isEqualTo("Jizzax sanoat zonasi");
+        assertThat(result.firstName()).isNull();
+        assertThat(result.phone()).isNull();
+    }
     @Test void allPersonalFieldsAreRequired() {
         for (String field : new String[]{"Ism: Xojiakbar\n", "Familiya: Andaqulov\n", "Yashash joyi: Jizzax shahri, Zargarlik MFY\n", "\nTelefon: +998 (90) 123-45-67"}) {
             assertThatThrownBy(() -> parser(true).parse(VALID.replace(field, ""))).isInstanceOf(IllegalArgumentException.class);

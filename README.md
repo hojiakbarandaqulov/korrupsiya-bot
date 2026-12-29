@@ -65,19 +65,15 @@ Botni qayta yoqish bu o'zgarishni bekor qilmaydi. Adminlikdan chiqarilgan kishig
 
 ## Foydalanuvchi oqimi
 
-`/start` rasmdagi salomlashuv, tushuntirish va quyidagi shablonni beradi. Barcha 6 maydon majburiy:
+`/start` rasmdagi salomlashuv, tushuntirish va quyidagi shablonni beradi. Hudud va Holat majburiy:
 
 ```text
 📍 Hudud: Jizzax sanoat zonasi, korxona manzili
 📝 Holat: Sodir bo'lgan voqeani qisqacha yozing.
-Ism: Xojiakbar
-Familiya: Andaqulov
-Yashash joyi: Jizzax shahri, mahalla nomi
-Telefon: +998901234567
 ```
 
 Foydalanuvchi barchasini **bitta xabarda** yuboradi.
-Telefon 9 raqam bilan yoki +998 formatida berilishi mumkin; bazada +998 formatida saqlanadi.
+Ism, familiya, yashash joyi va telefon ixtiyoriy. Telefon berilsa, 9 raqam yoki +998 formatida yoziladi.
 Holat 10–2500 belgidan iborat; bir necha qator bo'lishi mumkin.
 Noto'g'ri yoki chala shablon saqlanmaydi, tushunarli xabar va shablon qaytariladi.
 
@@ -89,7 +85,7 @@ Hujjat ko'rinishidagi fayllar hozir qo'llab-quvvatlanmaydi: Telegramning foto/vi
 Murojaat bazaga saqlanadi, **barcha amaldagi adminlar** matn va ilovalarni oladi.
 Foydalanuvchi `Murojaatingiz qabul qilindi! Tez orada siz bilan aloqaga chiqiladi.` xabarini oladi.
 Bot faqat shaxsiy chatda ishlaydi; guruhga shaxsiy ma'lumot chiqarmaydi.
-Ism va telefon majburiy bo'lgani uchun murojaat anonim emas. Uni botning amaldagi adminlari ko'radi.
+Bot Telegram ID'ni saqlaydi; murojaatni amaldagi adminlar ko'radi. Shaxsiy maydonlar talab qilinmaydi.
 
 ## Arizani ko'rish va bog'lanish
 
