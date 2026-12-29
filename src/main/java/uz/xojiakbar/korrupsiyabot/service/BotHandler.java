@@ -174,14 +174,12 @@ public class BotHandler {
         store.enqueue("reply:" + updateId, chatId, body, adminOnly);
     }
     public String template() {
-        return "📍 Hudud: [sanoat zonasi/manzil]\n📝 Holat: [voqea tafsiloti]"
-                + (properties.requireContact() ? "\nIsm: [ismingiz]\nFamiliya: [familiyangiz]\nYashash joyi: [manzil]\nTelefon: +998..." : "");
+        return (properties.requireContact() ? "Ism:\nFamiliya:\nTelefon:\nYashash joyi:\n" : "")
+                + "Hudud:\nHolat:";
     }
     public String greeting() {
-        return "SZ_ANTIKORUPSIYA\n\nAssalomu alaykum! Noqonuniy talab, bosim yoki korrupsiya haqida xabar bering.\n\n"
-                + "Quyidagi shaklni bitta xabarda yuboring:\n" + template()
-                + "\n📎 Foto/video: izohga shaklni yozing yoki matndan keyin 10 daqiqada yuboring."
-                + "\n🔒 Murojaatni faqat mas'ul adminlar ko'radi.";
+        return "Shaklni to'ldirib, bitta xabarda yuboring:\n\n" + template()
+                + "\n\nFoto/video ixtiyoriy.";
     }
     private String adminHelp(boolean owner) {
         if (!owner) return "Arizalar sizga shu chatda avtomatik yuboriladi.\nFuqaro bilan arizada ko'rsatilgan telefon raqami orqali bog'laning.";
