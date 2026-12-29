@@ -174,18 +174,14 @@ public class BotHandler {
         store.enqueue("reply:" + updateId, chatId, body, adminOnly);
     }
     public String template() {
-        return "📍 Hudud: (sanoat zonasi nomi yoki manzil)\n📝 Holat: (sodir bo'lgan voqeani qisqacha bayon eting)"
-                + (properties.requireContact() ? "\nIsm: [ismingiz]\nFamiliya: [familiyangiz]\nYashash joyi: [viloyat, shahar, mahalla]\nTelefon: +998..." : "");
+        return "📍 Hudud: [sanoat zonasi/manzil]\n📝 Holat: [voqea tafsiloti]"
+                + (properties.requireContact() ? "\nIsm: [ismingiz]\nFamiliya: [familiyangiz]\nYashash joyi: [manzil]\nTelefon: +998..." : "");
     }
     public String greeting() {
-        return "SZ_ANTIKORUPSIYA\n\nAssalomu alaykum, hurmatli fuqaro!\n"
-                + "Agar faoliyatingiz davomida davlat organlari yoki boshqa tashkilotlar vakillari tomonidan noqonuniy talablar, "
-                + "asossiz aralashuv, bosim yoki korrupsiya holatlariga duch kelsangiz, bizga xabar bering.\n\n"
-                + "Murojaatingizni quyidagi shaklda, bitta xabarda yuboring:\n" + template()
-                + "\n📎 Foto yoki video: mavjud bo'lsa, matnni foto/video izohiga yozib biriktiring. "
-                + "Yoki matndan keyin 10 daqiqa ichida yuboring.\n🔒 Murojaatingiz maxfiyligi ta'minlanadi. "
-                + "Ma'lumotlaringiz faqat botning amaldagi adminlariga yuboriladi."
-                + (!properties.requireContact() ? "\nIsm, familiya va telefonni xohishingizga ko'ra qo'shishingiz mumkin." : "");
+        return "SZ_ANTIKORUPSIYA\n\nAssalomu alaykum! Noqonuniy talab, bosim yoki korrupsiya haqida xabar bering.\n\n"
+                + "Quyidagi shaklni bitta xabarda yuboring:\n" + template()
+                + "\n📎 Foto/video: izohga shaklni yozing yoki matndan keyin 10 daqiqada yuboring."
+                + "\n🔒 Murojaatni faqat mas'ul adminlar ko'radi.";
     }
     private String adminHelp(boolean owner) {
         if (!owner) return "Arizalar sizga shu chatda avtomatik yuboriladi.\nFuqaro bilan arizada ko'rsatilgan telefon raqami orqali bog'laning.";
