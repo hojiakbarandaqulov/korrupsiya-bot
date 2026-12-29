@@ -6,7 +6,8 @@ services:
     image: korrupsiya-bot:1.0.0
     build: .
     restart: unless-stopped
-    init: true
+    # Java runs directly as PID 1 and handles shutdown through its JVM shutdown hook.
+    init: false
     env_file:
       - ./server.env
     environment:

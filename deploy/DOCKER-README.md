@@ -83,6 +83,16 @@ Yangilashdan oldin baza zaxirasini oling.
 `target/...jar: not found` xatosi chiqsa, eski Dockerfile ishlayapti: `git pull --ff-only` bajaring.
 `docker logs` da `No such container` chiqishi konteyner hali yig'ilmagan yoki yaratilmaganini bildiradi.
 
+`exec /sbin/docker-init: operation not permitted` xatosi hostdagi Docker init yordamchisiga
+tegishli. Bu loyiha `init: false` bilan Java'ni bevosita ishga tushiradi. Eski konteynerni
+yangilangan sozlama bilan qayta yarating (baza volume ichida saqlanadi):
+
+```sh
+git pull --ff-only
+docker compose up -d --no-build --force-recreate bot
+docker compose logs -f --tail=50 bot
+```
+
 ## Loyihadan paket tayyorlash (Windows)
 
 ```powershell
