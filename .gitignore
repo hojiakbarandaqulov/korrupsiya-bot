@@ -1,0 +1,10 @@
+/target/
+/data/
+/logs/
+/.idea/
+*.iml
+/bot.local.properties
+/.env
+*.log
+/dist/
+**/server.env

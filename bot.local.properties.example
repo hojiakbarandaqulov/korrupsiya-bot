@@ -1,0 +1,6 @@
+# Copy to bot.local.properties. This local file is ignored by Git.
+bot.token=PASTE_BOTFATHER_TOKEN_HERE
+bot.owner-id=0
+bot.polling-enabled=true
+# owner-id is used only to create the FIRST owner. A later transfer is stored in DB.
+# With owner-id=0 the bot runs /myid, but does not collect applications yet.

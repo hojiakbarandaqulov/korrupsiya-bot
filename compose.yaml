@@ -1,0 +1,32 @@
+name: korrupsiya-bot
+
+services:
+  bot:
+    image: korrupsiya-bot:1.0.0
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./server.env
+    environment:
+      BOT_DB_URL: "jdbc:h2:file:/app/data/korrupsiya;DB_CLOSE_ON_EXIT=FALSE"
+    volumes:
+      - bot-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  bot-data:
+    name: korrupsiya-bot-data

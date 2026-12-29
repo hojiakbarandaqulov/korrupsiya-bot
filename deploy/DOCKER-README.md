@@ -1,0 +1,85 @@
+# Docker orqali serverga o'rnatish
+
+Serverda Docker Engine va Docker Compose bo'lsin. Bot Linux konteynerida Java 21 bilan ishlaydi.
+ZIP ichidagi JAR tayyor: serverga Maven yoki JDK o'rnatish kerak emas.
+
+## Ishga tushirish
+
+`korrupsiya-bot-docker.zip` arxivini alohida papkaga oching va shu papkaga kiring.
+
+```sh
+cp server.env.example server.env
+nano server.env
+```
+
+`BOT_TOKEN` qiymatiga BotFather tokenini yozing. `BOT_OWNER_ID=6804133156` asosiy adminingiz.
+`server.env` faylini boshqalarga yubormang va Git'ga qo'shmang.
+
+```sh
+chmod 600 server.env
+docker compose up -d --build
+docker compose logs -f --tail=50 bot
+```
+
+`Ctrl+C` faqat log oynasini yopadi; bot ishlashda davom etadi.
+Botga `/start` yuborib tekshiring. Bot uchun ochiq port yoki domen kerak emas;
+serverdan Telegramga HTTPS orqali chiqish bo'lishi kerak.
+
+**Serverdagi botni yoqishdan oldin shu token bilan kompyuterda ishlayotgan botni to'xtating.**
+Bir token bilan faqat bitta bot nusxasi ishlasin. Eski systemd xizmatini ham parallel yoqmang.
+
+## Baza va qayta ishga tushirish
+
+Arizalar, adminlar va navbat `korrupsiya-bot-data` nomli Docker volume ichida saqlanadi.
+Yangi, bo'sh volume bilan boshlasangiz, mahalliy kompyuterdagi ma'lumotlar avtomatik o'tmaydi.
+
+```sh
+docker compose restart bot
+docker compose stop bot
+docker compose up -d
+```
+
+`docker compose down` ham bazani saqlaydi. **`docker compose down -v` va
+`docker volume rm korrupsiya-bot-data` bazani o'chiradi — ularni ishlatmang.**
+
+## Hozirgi bazani ko'chirish (ixtiyoriy)
+
+Mahalliy botni ham, serverdagi botni ham to'xtating. Mahalliy `data/korrupsiya.mv.db`
+faylini serverdagi paket papkasiga nusxalang. Mavjud server bazasi bo'lsa, avval zaxira oling:
+
+```sh
+docker compose stop bot
+docker compose cp bot:/app/data/korrupsiya.mv.db ./korrupsiya-backup.mv.db
+```
+
+Quyidagilar serverdagi bazani nusxalangan mahalliy baza bilan almashtiradi:
+
+```sh
+docker compose create bot
+docker compose cp ./korrupsiya.mv.db bot:/app/data/korrupsiya.mv.db
+docker compose run --rm --no-deps --user 0:0 --entrypoint sh bot -c 'chown 10001:10001 /app/data/korrupsiya.mv.db && chmod 600 /app/data/korrupsiya.mv.db'
+docker compose up -d
+```
+
+Baza uchun parol o'rnatilgan bo'lsa, `server.env` ichidagi `BOT_DB_PASSWORD` ham o'sha bo'lsin.
+Bir nechta konteynerni bir xil H2 bazasi bilan ishga tushirmang.
+
+## Yangi versiya
+
+Botni to'xtating, yangi JAR va Dockerfile'ni almashtiring, so'ng:
+
+```sh
+docker compose up -d --build
+```
+
+O'zingizning `server.env` faylingiz va volume saqlansin. Yangilashdan oldin baza zaxirasini oling.
+
+## Loyihadan paket tayyorlash (Windows)
+
+```powershell
+.\Package-Docker.ps1
+```
+
+Bu buyruq testlarni bajaradi, JAR yig'adi va `dist/korrupsiya-bot-docker.zip` yaratadi.
+JAR allaqachon tekshirib yig'ilgan bo'lsa: `.\Package-Docker.ps1 -SkipBuild`.
+Arxivga haqiqiy token, mahalliy baza va loglar qo'shilmaydi.

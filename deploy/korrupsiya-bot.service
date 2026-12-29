@@ -1,0 +1,27 @@
+[Unit]
+Description=SZ ANTIKORUPSIYA Telegram Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=korrupsiya-bot
+Group=korrupsiya-bot
+WorkingDirectory=/opt/korrupsiya-bot
+EnvironmentFile=/opt/korrupsiya-bot/server.env
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -Xms64m -Xmx256m -jar /opt/korrupsiya-bot/korrupsiya-bot.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+SuccessExitStatus=143
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/korrupsiya-bot/data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

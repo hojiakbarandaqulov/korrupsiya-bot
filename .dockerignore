@@ -1,0 +1,7 @@
+# Only the already-built application enters the image build context.
+**
+!Dockerfile
+!.dockerignore
+!target/
+target/**
+!target/korrupsiya-bot-1.0.0.jar
