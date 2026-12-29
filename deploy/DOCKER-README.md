@@ -1,15 +1,17 @@
 # Docker orqali serverga o'rnatish
 
 Serverda Docker Engine va Docker Compose bo'lsin. Bot Linux konteynerida Java 21 bilan ishlaydi.
-ZIP ichidagi JAR tayyor: serverga Maven yoki JDK o'rnatish kerak emas.
+Docker koddan JAR'ni o'zi yig'adi: serverga Maven yoki JDK o'rnatish, `target/` yuklash kerak emas.
+Yig'ish vaqtida Maven va kutubxonalar yuklanadi; birinchi yig'ish ko'proq vaqt oladi.
 Konteyner nomi: `korrupsiya-bot`. Obraz nomi: `korrupsiya-bot:1.0.0`.
 
 ## Ishga tushirish
 
 `korrupsiya-bot-docker.zip` arxivini alohida papkaga oching va shu papkaga kiring.
+Git orqali yuklagan bo'lsangiz, `compose.yaml` turgan loyiha papkasiga kiring.
 
 ```sh
-cp server.env.example server.env
+[ -f server.env ] || cp deploy/server.env.example server.env
 nano server.env
 ```
 
@@ -67,13 +69,19 @@ Bir nechta konteynerni bir xil H2 bazasi bilan ishga tushirmang.
 
 ## Yangi versiya
 
-Botni to'xtating, yangi JAR va Dockerfile'ni almashtiring, so'ng:
+Git orqali o'rnatilgan botni yangilash uchun `compose.yaml` turgan papkada:
 
 ```sh
+git pull --ff-only
 docker compose up -d --build
 ```
 
-O'zingizning `server.env` faylingiz va volume saqlansin. Yangilashdan oldin baza zaxirasini oling.
+ZIP orqali o'rnatilgan bo'lsa, yangilangan manba fayllari va Dockerfile'ni almashtirib,
+`docker compose up -d --build` bajaring. O'zingizning `server.env` faylingiz va volume saqlansin.
+Yangilashdan oldin baza zaxirasini oling.
+
+`target/...jar: not found` xatosi chiqsa, eski Dockerfile ishlayapti: `git pull --ff-only` bajaring.
+`docker logs` da `No such container` chiqishi konteyner hali yig'ilmagan yoki yaratilmaganini bildiradi.
 
 ## Loyihadan paket tayyorlash (Windows)
 
@@ -81,6 +89,7 @@ O'zingizning `server.env` faylingiz va volume saqlansin. Yangilashdan oldin baza
 .\Package-Docker.ps1
 ```
 
-Bu buyruq testlarni bajaradi, JAR yig'adi va `dist/korrupsiya-bot-docker.zip` yaratadi.
-JAR allaqachon tekshirib yig'ilgan bo'lsa: `.\Package-Docker.ps1 -SkipBuild`.
+Bu buyruq mahalliy testlarni bajaradi va Docker uchun manba fayllari bilan
+`dist/korrupsiya-bot-docker.zip` yaratadi. Docker serverda JAR'ni shu manbalardan yig'adi.
+Mahalliy build/test oldin bajarilgan bo'lsa: `.\Package-Docker.ps1 -SkipBuild`.
 Arxivga haqiqiy token, mahalliy baza va loglar qo'shilmaydi.

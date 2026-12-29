@@ -1,22 +1,25 @@
 param([switch]$SkipBuild)
 $ErrorActionPreference = 'Stop'
 if (!$SkipBuild) { & "$PSScriptRoot\Build-Bot.ps1" }
-$jarName = 'korrupsiya-bot-1.0.0.jar'
-$sourceJar = Join-Path $PSScriptRoot "target\$jarName"
-if (!(Test-Path -LiteralPath $sourceJar)) { throw 'JAR topilmadi. Avval Build-Bot.ps1 ni bajaring.' }
 $packageDir = Join-Path $PSScriptRoot 'dist\docker'
-New-Item -ItemType Directory -Path (Join-Path $packageDir 'target') -Force | Out-Null
+New-Item -ItemType Directory -Path $packageDir -Force | Out-Null
 $files = [ordered]@{
     'Dockerfile' = (Join-Path $PSScriptRoot 'Dockerfile')
     'compose.yaml' = (Join-Path $PSScriptRoot 'compose.yaml')
     '.dockerignore' = (Join-Path $PSScriptRoot '.dockerignore')
-    'server.env.example' = (Join-Path $PSScriptRoot 'deploy\server.env.example')
+    'deploy/server.env.example' = (Join-Path $PSScriptRoot 'deploy\server.env.example')
     'DOCKER-README.md' = (Join-Path $PSScriptRoot 'deploy\DOCKER-README.md')
-    "target/$jarName" = $sourceJar
+    'pom.xml' = (Join-Path $PSScriptRoot 'pom.xml')
+}
+# The Docker build compiles the same source inputs as a Git checkout, without a local target directory.
+foreach ($sourceFile in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\main') -Recurse -File) {
+    $relativeName = $sourceFile.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/')
+    $files[$relativeName] = $sourceFile.FullName
 }
 $checksums = @()
 foreach ($entry in $files.GetEnumerator()) {
     $destination = Join-Path $packageDir $entry.Key
+    New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null
     Copy-Item -LiteralPath $entry.Value -Destination $destination -Force
     $checksums += (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + $entry.Key
 }

@@ -1,7 +1,8 @@
-# Only the already-built application enters the image build context.
+# Allow only source build inputs. Local tokens, database and build output stay outside.
 **
 !Dockerfile
 !.dockerignore
-!target/
-target/**
-!target/korrupsiya-bot-1.0.0.jar
+!pom.xml
+!src/
+!src/main/
+!src/main/**
