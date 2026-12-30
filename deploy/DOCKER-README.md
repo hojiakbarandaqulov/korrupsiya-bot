@@ -5,6 +5,16 @@ Docker koddan JAR'ni o'zi yig'adi: serverga Maven yoki JDK o'rnatish, `target/` 
 Yig'ish vaqtida Maven va kutubxonalar yuklanadi; birinchi yig'ish ko'proq vaqt oladi.
 Konteyner nomi: `korrupsiya-bot`. Obraz nomi: `korrupsiya-bot:1.0.0`.
 
+## Yangi botga ulash
+
+Bot: `@anti_korrupsiya_sz_bot`. Token faqat shaxsiy `server.env` fayliga yoziladi.
+Yangi bot `anti_korrupsiya_sz.mv.db` bazasidan foydalanadi; oldingi `korrupsiya.mv.db`
+fayli shu volume ichida saqlanib qoladi. Eski botning update raqamlari, media ID'lari va
+xabar navbati yangi botga ko'chirilmaydi. Yangi botda adminlar avval `/start` bosishi kerak.
+Boshlang'ich asosiy admin ID: `6804133156`. Boshqa odamni qo'shib, egalikni topshirish:
+`/addadmin ID`, keyin `/transferowner ID TASDIQLAYMAN`. Topshiruvchi adminlikdan chiqadi.
+Bu Telegram BotFather'dagi bot egasini o'zgartirmaydi.
+
 ## Ishga tushirish
 
 `korrupsiya-bot-docker.zip` arxivini alohida papkaga oching va shu papkaga kiring.
@@ -47,20 +57,20 @@ docker compose up -d
 
 ## Hozirgi bazani ko'chirish (ixtiyoriy)
 
-Mahalliy botni ham, serverdagi botni ham to'xtating. Mahalliy `data/korrupsiya.mv.db`
+Mahalliy botni ham, serverdagi botni ham to'xtating. Mahalliy `data/anti_korrupsiya_sz.mv.db`
 faylini serverdagi paket papkasiga nusxalang. Mavjud server bazasi bo'lsa, avval zaxira oling:
 
 ```sh
 docker compose stop bot
-docker compose cp bot:/app/data/korrupsiya.mv.db ./korrupsiya-backup.mv.db
+docker compose cp bot:/app/data/anti_korrupsiya_sz.mv.db ./korrupsiya-backup.mv.db
 ```
 
 Quyidagilar serverdagi bazani nusxalangan mahalliy baza bilan almashtiradi:
 
 ```sh
 docker compose create bot
-docker compose cp ./korrupsiya.mv.db bot:/app/data/korrupsiya.mv.db
-docker compose run --rm --no-deps --user 0:0 --cap-add CHOWN --cap-add FOWNER --entrypoint sh bot -c 'chown 10001:10001 /app/data/korrupsiya.mv.db && chmod 600 /app/data/korrupsiya.mv.db'
+docker compose cp ./anti_korrupsiya_sz.mv.db bot:/app/data/anti_korrupsiya_sz.mv.db
+docker compose run --rm --no-deps --user 0:0 --cap-add CHOWN --cap-add FOWNER --entrypoint sh bot -c 'chown 10001:10001 /app/data/anti_korrupsiya_sz.mv.db && chmod 600 /app/data/anti_korrupsiya_sz.mv.db'
 docker compose up -d
 ```
 

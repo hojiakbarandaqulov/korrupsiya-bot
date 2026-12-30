@@ -116,7 +116,7 @@ Testlab paketlash: `Package-Server.ps1`. Oldin yig'ilgan JAR uchun: `Package-Ser
 
 ## Saqlash va yetkazish
 
-- `data/korrupsiya.mv.db`: foydalanuvchilar, adminlar, murojaatlar, media file ID va xabar navbati.
+- `data/anti_korrupsiya_sz.mv.db`: foydalanuvchilar, adminlar, murojaatlar, media file ID va xabar navbati.
 - `data/` papkasini o'chirmang. Zaxira olishda botni to'xtatib, papkani nusxalang.
 - Internet uzilganda navbat bazada qoladi; qayta urinish avtomatik davom etadi.
 - Bir update qayta kelsa, murojaat qayta yozilmaydi.
@@ -139,7 +139,7 @@ Testlar haqiqiy Telegramga xabar yubormaydi.
 Shu papkadagi `pom.xml` ni Maven project sifatida oching. Project SDK: **21**.
 Working directory loyihaning ildizi bo'lsin: `D:\JavaProject\korrupsiya-bot`.
 `BotApplication.main()` orqali yoki terminaldan `Start-Bot.ps1` bilan ishga tushiring.
-`SZ_ANTIKORUPSIYA` — salomlashuvdagi sarlavha. Hozirgi username: `@korrupsiya_1_bot`.
+Hozirgi username: `@anti_korrupsiya_sz_bot`. Avatar: `assets/bot-avatar.jpg`.
 Username almashtirish BotFather orqali bajariladi; almashtirilsa `bot.username` ni ham moslang.
 
 Manbalar: [Telegram Bot API](https://core.telegram.org/bots/api), [Spring Boot](https://docs.spring.io/spring-boot/4.1/).
