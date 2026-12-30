@@ -46,3 +46,6 @@ CREATE TABLE IF NOT EXISTS outbox (
     next_attempt_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_outbox_pending ON outbox(status, next_attempt_at);
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS accepted_at TIMESTAMP;
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS accepted_by BIGINT;
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS review_id BIGINT;

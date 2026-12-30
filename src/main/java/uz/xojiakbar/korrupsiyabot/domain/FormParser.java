@@ -13,6 +13,12 @@ public class FormParser {
 
     public SubmissionForm parse(String text) {
         if (text == null || text.length() > 3900) throw invalid();
+        if (!properties.requireContact() && !text.isBlank()
+                && !(text.matches("(?is).*\\b(hudud|hududi)\\s*:.*")
+                && text.matches("(?is).*\\b(holat|voqea|murojaat)\\s*:.*"))) {
+            if (text.length() > 2500) throw new IllegalArgumentException("Murojaat 2500 belgidan oshmasin.");
+            return new SubmissionForm(null, null, null, null, "", text.strip());
+        }
         Map<String, String> fields = new HashMap<>();
         String currentKey = null;
         for (String line : text.strip().split("\\R")) {

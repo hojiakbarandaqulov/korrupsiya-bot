@@ -52,6 +52,12 @@ class TelegramClientTest {
         assertThat(body.path("protect_content").asBoolean()).isFalse();
         assertThat(body.has("parse_mode")).isFalse();
     }
+    @Test void adminReviewIncludesInlineButton() {
+        client.send(new Delivery(1, 101, "Murojaat #42", true, 0, null, null, 42L));
+        var button = json.readTree(request.get()).path("reply_markup").path("inline_keyboard").get(0).get(0);
+        assertThat(button.path("callback_data").asText()).isEqualTo("accept:42");
+        assertThat(button.path("text").asText()).contains("Qabul qilish");
+    }
     @Test void ownerCommandsAreScopedToOneChatAndCanBeRemoved() {
         client.setCommands(6804133156L, uz.xojiakbar.korrupsiyabot.telegram.CommandMenuService.commandsFor("OWNER"));
         JsonNode body = json.readTree(request.get());

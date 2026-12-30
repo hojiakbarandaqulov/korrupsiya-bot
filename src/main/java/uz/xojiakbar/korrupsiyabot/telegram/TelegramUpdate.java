@@ -5,7 +5,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record TelegramUpdate(@JsonProperty("update_id") long updateId, Message message) {
+public record TelegramUpdate(@JsonProperty("update_id") long updateId, Message message,
+                             @JsonProperty("callback_query") Callback callback) {
+    public TelegramUpdate(long updateId, Message message) { this(updateId, message, null); }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Callback(String id, User from, Message message, String data) {}
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Message(@JsonProperty("message_id") long messageId, User from, Chat chat, String text,
                           String caption, List<Photo> photo, Video video,

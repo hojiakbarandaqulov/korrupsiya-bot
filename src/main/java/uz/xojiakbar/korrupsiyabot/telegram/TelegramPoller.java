@@ -38,7 +38,14 @@ public class TelegramPoller implements SmartLifecycle {
             try {
                 for (var update : client.updates(store.nextOffset())) {
                     if (!running) break;
-                    handler.handle(update);
+                    String result = handler.handle(update);
+                    if (result != null) {
+                        try {
+                            client.answerCallback(update.callback().id(), result);
+                        } catch (TelegramApiException failure) {
+                            log.warn("Tugma javobi yetkazilmadi. Kod: {}", failure.code());
+                        }
+                    }
                 }
             } catch (TelegramApiException failure) {
                 if (!running) break;

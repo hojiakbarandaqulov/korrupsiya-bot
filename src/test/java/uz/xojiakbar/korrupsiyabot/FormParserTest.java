@@ -23,6 +23,10 @@ class FormParserTest {
         assertThat(result.firstName()).isNull();
         assertThat(result.phone()).isNull();
     }
+    @Test void acceptsUnlabelledMultilineReports() {
+        String text = "тест\nтест\nтест";
+        assertThat(parser(false).parse(text).incident()).isEqualTo(text);
+    }
     @Test void allPersonalFieldsAreRequired() {
         for (String field : new String[]{"Ism: Xojiakbar\n", "Familiya: Andaqulov\n", "Yashash joyi: Jizzax shahri, Zargarlik MFY\n", "\nTelefon: +998 (90) 123-45-67"}) {
             assertThatThrownBy(() -> parser(true).parse(VALID.replace(field, ""))).isInstanceOf(IllegalArgumentException.class);

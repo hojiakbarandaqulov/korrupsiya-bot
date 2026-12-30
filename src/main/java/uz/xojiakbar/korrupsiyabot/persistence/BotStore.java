@@ -78,6 +78,16 @@ public class BotStore {
     public Optional<Submission> submission(long id) {
         return jdbc.query("SELECT * FROM submissions WHERE id=?", (rs, n) -> mapSubmission(rs), id).stream().findFirst();
     }
+    public boolean accept(long id, long adminId) {
+        return jdbc.update("UPDATE submissions SET accepted_by=?, accepted_at=? WHERE id=? AND accepted_at IS NULL",
+                adminId, now(), id) == 1;
+    }
+
+    public void enqueueReview(String key, long chatId, String body, long submissionId) {
+        jdbc.update("INSERT INTO outbox(dedup_key,chat_id,body,admin_only,next_attempt_at,review_id) VALUES (?,?,?,TRUE,?,?)",
+                key, chatId, body, now(), submissionId);
+    }
+
     public void cancelLegacyReplies() {
         jdbc.update("UPDATE outbox SET status='CANCELLED' WHERE status='PENDING' AND dedup_key LIKE 'answer:%'");
     }
@@ -87,7 +97,7 @@ public class BotStore {
     private Submission mapSubmission(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new Submission(rs.getLong("id"), rs.getLong("telegram_id"), rs.getString("username"),
                 new SubmissionForm(rs.getString("first_name"), rs.getString("last_name"), rs.getString("address"), rs.getString("phone"),
-                        rs.getString("region"), rs.getString("incident")));
+                        rs.getString("region"), rs.getString("incident")), rs.getTimestamp("accepted_at") != null);
     }
     public Optional<Submission> attachmentTarget(long userId, String mediaGroupId) {
         if (mediaGroupId != null) return jdbc.query("SELECT * FROM submissions WHERE telegram_id=? AND media_group_id=? ORDER BY id DESC LIMIT 1",
@@ -102,7 +112,7 @@ public class BotStore {
     public List<Delivery> pending() {
         return jdbc.query("SELECT * FROM outbox WHERE status='PENDING' AND next_attempt_at <= ? ORDER BY id LIMIT 20",
                 (rs, n) -> new Delivery(rs.getLong("id"), rs.getLong("chat_id"), rs.getString("body"),
-                        rs.getBoolean("admin_only"), rs.getInt("attempts"), rs.getString("media_type"), rs.getString("file_id")), now());
+                        rs.getBoolean("admin_only"), rs.getInt("attempts"), rs.getString("media_type"), rs.getString("file_id"), rs.getObject("review_id", Long.class)), now());
     }
     public void enqueueMedia(String key, long chatId, String caption, String mediaType, String fileId) {
         jdbc.update("INSERT INTO outbox(dedup_key,chat_id,body,admin_only,media_type,file_id,next_attempt_at) SELECT ?,?,?,TRUE,?,?,? WHERE NOT EXISTS (SELECT 1 FROM outbox WHERE dedup_key=?)",
@@ -117,6 +127,10 @@ public class BotStore {
     // Match the database's TIMESTAMP(6) precision, avoiding rounding a new job into the future.
     private LocalDateTime now() { return LocalDateTime.now(ZoneOffset.UTC).truncatedTo(java.time.temporal.ChronoUnit.MICROS); }
     public record Admin(long id, boolean owner) {}
-    public record Submission(long id, long userId, String username, SubmissionForm form) {}
-    public record Delivery(long id, long chatId, String body, boolean adminOnly, int attempts, String mediaType, String fileId) {}
+    public record Submission(long id, long userId, String username, SubmissionForm form, boolean accepted) {}
+    public record Delivery(long id, long chatId, String body, boolean adminOnly, int attempts, String mediaType, String fileId, Long reviewId) {
+        public Delivery(long id, long chatId, String body, boolean adminOnly, int attempts, String mediaType, String fileId) {
+            this(id, chatId, body, adminOnly, attempts, mediaType, fileId, null);
+        }
+    }
 }

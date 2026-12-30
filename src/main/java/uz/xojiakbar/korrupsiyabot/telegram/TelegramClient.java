@@ -35,7 +35,7 @@ public class TelegramClient {
     }
     public List<TelegramUpdate> updates(long offset) {
         JsonNode result = call("getUpdates", Map.of("offset", offset, "timeout", properties.pollTimeoutSeconds(),
-                "allowed_updates", List.of("message"), "limit", 30));
+                "allowed_updates", List.of("message", "callback_query"), "limit", 30));
         List<TelegramUpdate> updates = new ArrayList<>();
         for (JsonNode node : result) updates.add(json.treeToValue(node, TelegramUpdate.class));
         return updates;
@@ -46,10 +46,22 @@ public class TelegramClient {
             call(photo ? "sendPhoto" : "sendVideo", Map.of("chat_id", delivery.chatId(),
                     photo ? "photo" : "video", delivery.fileId(), "caption", delivery.body(), "protect_content", false));
         } else {
-            call("sendMessage", Map.of("chat_id", delivery.chatId(), "text", delivery.body(),
-                    "protect_content", false, "link_preview_options", Map.of("is_disabled", true)));
+            Map<String, Object> payload = new java.util.HashMap<>();
+            payload.put("chat_id", delivery.chatId());
+            payload.put("text", delivery.body());
+            payload.put("protect_content", false);
+            payload.put("link_preview_options", Map.of("is_disabled", true));
+            if (delivery.reviewId() != null) {
+                var button = Map.of("text", "✅ Qabul qilish", "callback_data", "accept:" + delivery.reviewId());
+                payload.put("reply_markup", Map.of("inline_keyboard", List.of(List.of(button))));
+            }
+            call("sendMessage", payload);
         }
     }
+    public void answerCallback(String id, String text) {
+        call("answerCallbackQuery", Map.of("callback_query_id", id, "text", text));
+    }
+
     private JsonNode call(String method, Map<String, ?> payload) {
         try {
             URI uri = URI.create(properties.apiBaseUrl() + "/bot" + properties.token() + "/" + method);

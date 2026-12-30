@@ -66,7 +66,7 @@ class BotFlowTest {
     @Test void secondaryAdminHelpDoesNotExposeAdminListOrManagementCommands() {
         add(102); clearOutbox();
         for (String command : List.of("/start", "/help")) send(102, command);
-        assertThat(replies(102)).allSatisfy(body -> assertThat(body).contains("avtomatik", "telefon")
+        assertThat(replies(102)).allSatisfy(body -> assertThat(body).contains("avtomatik", "Qabul qilish")
                 .doesNotContain("/reply", "/requests", "/view", "/admin", "/addadmin", "/removeadmin", "/transferowner", "/leaveadmin", "103"));
         send(101, "/admin");
         assertThat(replies(101)).singleElement().asString().contains("/admins", "/addadmin", "/removeadmin", "/transferowner");
@@ -91,8 +91,25 @@ class BotFlowTest {
         send(200, FormParserTest.VALID);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM submissions", Long.class)).isEqualTo(1);
         for (long admin : new long[]{101,102,103}) assertThat(replies(admin)).singleElement().asString().contains("Xojiakbar", "+998901234567", "Holat:");
-        assertThat(replies(200)).containsExactly("✅ Arizangiz qabul qilindi!");
+        assertThat(replies(200)).singleElement().asString().contains("tekshiruvga yuborildi");
         for (long admin : new long[]{101,102,103}) assertThat(replies(admin)).singleElement().asString().doesNotContain("/reply");
+    }
+    @Test void onlyFirstAdminAcceptanceNotifiesApplicant() {
+        add(102);
+        clearOutbox();
+        send(200, FormParserTest.VALID);
+        long id = submissionId();
+        assertThat(store.pending()).filteredOn(d -> d.adminOnly()).extracting(BotStore.Delivery::reviewId)
+                .containsExactlyInAnyOrder(id, id);
+        clearOutbox();
+        for (long sender : new long[]{201, 102, 101}) {
+            var message = text(sender, "").message();
+            var callback = new Callback("click", message.from(), message, "accept:" + id);
+            handler.handle(new TelegramUpdate(++counter, null, callback));
+            if (sender == 201) assertThat(replies(200)).isEmpty();
+        }
+        assertThat(replies(200)).singleElement().asString().contains("Arizangiz qabul qilindi!");
+        assertThat(store.submission(id).orElseThrow().accepted()).isTrue();
     }
     @Test void sameTelegramUpdateDoesNotDuplicateSubmissionOrNotifications() {
         var update = text(200, FormParserTest.VALID);

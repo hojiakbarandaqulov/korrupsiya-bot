@@ -54,7 +54,7 @@ public class CommandMenuService {
     public static List<Map<String, String>> commandsFor(String role) {
         if ("ADMIN".equals(role)) return List.of(command("start", "Arizalarni qabul qilish haqida"));
         List<Map<String, String>> commands = new ArrayList<>(List.of(
-                command("start", "Murojaat yuborish shabloni"), command("myid", "Telegram ID raqamingiz"), command("help", "Yordam")));
+                command("start", "Murojaat yuborish"), command("myid", "Telegram ID raqamingiz"), command("help", "Yordam")));
         if ("OWNER".equals(role)) {
             commands.addAll(List.of(command("admin", "Murojaatlar paneli"), command("requests", "Oxirgi murojaatlar"),
                     command("view", "Murojaatni raqami bilan korish")));
