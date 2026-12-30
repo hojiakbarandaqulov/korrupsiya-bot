@@ -63,8 +63,7 @@ public class BotHandler {
                 store.enqueue("submission:" + submission.id() + ":" + admin.id(), admin.id(), details(submission), true);
             }
             if (message.media() != null) sendMedia(updateId, submission, message);
-            reply(updateId, sender, "✅ Murojaatingiz qabul qilindi!\nMurojaat raqami: #" + submission.id()
-                    + "\nTez orada siz bilan aloqaga chiqiladi.\n🔒 Murojaatingiz faqat botning amaldagi adminlariga ko'rinadi.");
+            reply(updateId, sender, "✅ Arizangiz qabul qilindi!");
         } catch (IllegalArgumentException error) {
             reply(updateId, sender, "⚠️ " + error.getMessage() + "\n\n" + template());
         }

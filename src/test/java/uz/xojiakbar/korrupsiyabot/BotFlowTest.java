@@ -91,7 +91,7 @@ class BotFlowTest {
         send(200, FormParserTest.VALID);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM submissions", Long.class)).isEqualTo(1);
         for (long admin : new long[]{101,102,103}) assertThat(replies(admin)).singleElement().asString().contains("Xojiakbar", "+998901234567", "Holat:");
-        assertThat(replies(200)).singleElement().asString().contains("Tez orada siz bilan aloqaga chiqiladi");
+        assertThat(replies(200)).containsExactly("✅ Arizangiz qabul qilindi!");
         for (long admin : new long[]{101,102,103}) assertThat(replies(admin)).singleElement().asString().doesNotContain("/reply");
     }
     @Test void sameTelegramUpdateDoesNotDuplicateSubmissionOrNotifications() {
